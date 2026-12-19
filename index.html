@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lettre Facile</title>
+  <style>
+    body { font-family: Arial; background: #f2f4f8; margin: 0; padding: 20px; }
+    .carte { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    h1 { color: #1e3a8a; text-align: center; }
+    select, input, textarea { width: 100%; box-sizing: border-box; margin: 8px 0; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; }
+    button { width: 100%; padding: 12px; font-size: 16px; color: white; background: #1e3a8a; border: none; border-radius: 6px; margin-top: 8px; }
+    #lettre { white-space: pre-wrap; margin-top: 20px; padding: 12px; background: #eef2ff; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="carte">
+    <h1>Lettre Facile</h1>
+    <select id="type">
+      <option value="conge">Demande de congé</option>
+      <option value="candidature">Candidature</option>
+      <option value="excuse">Lettre d'excuse</option>
+    </select>
+    <input id="nom" placeholder="Ton nom">
+    <textarea id="details" placeholder="Détails, par exemple la date ou le poste"></textarea>
+    <button onclick="faire()">Créer ma lettre</button>
+    <div id="lettre"></div>
+    <button onclick="copier()">Copier la lettre</button>
+  </div>
+  <script>
+    function faire() {
+      var type = document.getElementById("type").value;
+      var nom = document.getElementById("nom").value;
+      var d = document.getElementById("details").value;
+      var corps = "";
+      if (type == "conge") {
+        corps = "Je vous écris pour demander un congé. " + d + "\n\nJe vous remercie de votre compréhension.";
+      } else if (type == "candidature") {
+        corps = "Je souhaite poser ma candidature. " + d + "\n\nJe suis motivé et prêt à apprendre.";
+      } else {
+        corps = "Je tiens à m'excuser sincèrement. " + d + "\n\nCela ne se reproduira pas.";
+      }
+      document.getElementById("lettre").innerText = "Bonjour,\n\n" + corps + "\n\nCordialement,\n" + nom;
+    }
+    function copier() {
+      navigator.clipboard.writeText(document.getElementById("lettre").innerText);
+      alert("Lettre copiée !");
+    }
+  </script>
+</body>
+</html>
