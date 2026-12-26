@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lettre Facile</title><meta name="google-site-verification" content="W4vs9a-IiOjWfllaXzM65YSQlj9WzVSvVdo7xTC0Cl4" />
-  <meta name="description" content="Lettre Facile : crée gratuitement une lettre de congé, de rendez-vous, de candidature ou d'excuse, en français, anglais, espagnol et portugais.">
+  <title>DOCIA</title><meta name="google-site-verification" content="W4vs9a-IiOjWfllaXzM65YSQlj9WzVSvVdo7xTC0Cl4" />
+  <meta name="description" content="DOCIA : crée gratuitement une lettre de congé, de rendez-vous, de candidature ou d'excuse, en français, anglais, espagnol et portugais.">
   <style>
     * { box-sizing: border-box; }
     body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; min-height: 100vh; background: linear-gradient(160deg, #0f172a, #312e81 60%, #581c87); color: #e5e7eb; padding: 20px; }
@@ -35,7 +35,7 @@
   </style>
 </head>
 <body>
-  <nav><span>✉️ Lettre Facile</span><button onclick="theme()">☀️ / 🌙</button></nav>
+  <nav><span>✉️ DOCIA</span><button onclick="theme()">☀️ / 🌙</button></nav>
   <header>
     <h1></h1>
     <p id="sous"></p>
@@ -62,7 +62,7 @@
     <button id="btnCopier" class="second" onclick="copier()"></button>
   </div>
   <div class="infos" id="infos"></div>
-  <footer>© 2026 Lettre Facile</footer>
+  <footer>© 2026 DOCIA</footer>
   <script>
     var L = {
       fr: {
@@ -170,6 +170,7 @@
       navigator.clipboard.writeText(document.getElementById("lettre").innerText);
       alert(l.copie);
     }
+  </script>
 <style>
 nav{flex-wrap:wrap;gap:8px} #menu{display:flex;flex-wrap:wrap;gap:6px;width:100%}
 #menu button{flex:1 0 auto;width:auto;margin:0;padding:10px;font-size:13px;background:rgba(127,127,127,.2);color:inherit}
@@ -247,7 +248,5 @@ $("bcv").onclick=function(){aller(2)};$("creer").onclick=function(){aller(1)};$(
 $("vider").onclick=function(){if(confirm(t().sur)){ecrire([]);ids={}}};
 maj();aller(0);
 </script>
-    maj();
-  </script>
 </body>
 </html>
