@@ -170,7 +170,83 @@
       navigator.clipboard.writeText(document.getElementById("lettre").innerText);
       alert(l.copie);
     }
+<style>
+nav{flex-wrap:wrap;gap:8px} #menu{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+#menu button{flex:1 0 auto;width:auto;margin:0;padding:10px;font-size:13px;background:rgba(127,127,127,.2);color:inherit}
+#menu button.on{background:linear-gradient(90deg,#6366f1,#a855f7);color:#fff}
+.boite{max-width:520px;margin:22px auto;text-align:center} h2{font-size:22px;margin:28px 0 14px}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:10px} .grille button{min-height:80px;margin:0}
+.boite ol{text-align:left;line-height:2} [hidden]{display:none!important}
+.actions{display:flex;gap:8px;margin-top:8px} .actions button{margin:0;font-size:14px;padding:12px 6px}
+#cvdoc{white-space:pre-wrap;text-align:left;background:#fff;color:#111827;padding:18px;border-top:30px solid #2e1a63;margin-top:16px;line-height:1.6}
+#cvdoc:empty{display:none} [contenteditable=true]{outline:3px dashed #2dd4bf}
+.vue{animation:in .3s ease} @keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.vue{animation:none}}
+@media(max-width:420px){body{padding:12px}.carte{padding:16px}}
+@media print{body,body *{visibility:hidden;min-height:0}.print,.print *{visibility:visible}.print{position:absolute;left:0;top:0;width:100%;margin:0}}
+</style>
+<script>
+var T={
+fr:{menu:["Accueil","Lettres","Créer un CV","Historique","Paramètres"],cv:"Créer mon CV",types:"Les types de lettres",how:"Comment ça marche ?",steps:["Choisis une langue et un type","Remplis les informations","Vérifie, modifie, puis copie ou télécharge"],champs:["Nom complet","Contact","Profil","Expériences","Formations","Compétences","Langues"],voir:"Voir mon CV",edit:"Modifier",fin:"Terminer",copie:"Copier",ok:"Copié !",pdf:"PDF",search:"Rechercher",vide:"Aucun document",open:"Ouvrir",ren:"Renommer",del:"Supprimer",sur:"Confirmer la suppression ?",theme:"Mode clair / sombre",clear:"Effacer tout l'historique",note:"L'historique reste sur cet appareil."},
+en:{menu:["Home","Letters","Create a CV","History","Settings"],cv:"Create my CV",types:"Letter types",how:"How does it work?",steps:["Choose a language and a type","Fill in the details","Check, edit, then copy or download"],champs:["Full name","Contact","Profile","Experience","Education","Skills","Languages"],voir:"Preview my CV",edit:"Edit",fin:"Done",copie:"Copy",ok:"Copied!",pdf:"PDF",search:"Search",vide:"No documents",open:"Open",ren:"Rename",del:"Delete",sur:"Confirm deletion?",theme:"Light / dark mode",clear:"Clear all history",note:"History stays on this device."},
+es:{menu:["Inicio","Cartas","Crear un CV","Historial","Ajustes"],cv:"Crear mi CV",types:"Tipos de cartas",how:"¿Cómo funciona?",steps:["Elige un idioma y un tipo","Completa los datos","Revisa, edita, y copia o descarga"],champs:["Nombre completo","Contacto","Perfil","Experiencia","Formación","Competencias","Idiomas"],voir:"Ver mi CV",edit:"Editar",fin:"Listo",copie:"Copiar",ok:"¡Copiado!",pdf:"PDF",search:"Buscar",vide:"Sin documentos",open:"Abrir",ren:"Renombrar",del:"Borrar",sur:"¿Confirmar el borrado?",theme:"Modo claro / oscuro",clear:"Borrar el historial",note:"El historial queda en este dispositivo."},
+pt:{menu:["Início","Cartas","Criar um CV","Histórico","Definições"],cv:"Criar o meu CV",types:"Tipos de cartas",how:"Como funciona?",steps:["Escolhe uma língua e um tipo","Preenche os dados","Verifica, edita e copia ou descarrega"],champs:["Nome completo","Contacto","Perfil","Experiência","Formação","Competências","Línguas"],voir:"Ver o meu CV",edit:"Editar",fin:"Concluir",copie:"Copiar",ok:"Copiado!",pdf:"PDF",search:"Pesquisar",vide:"Sem documentos",open:"Abrir",ren:"Mudar nome",del:"Apagar",sur:"Confirmar?",theme:"Modo claro / escuro",clear:"Apagar o histórico",note:"O histórico fica neste dispositivo."}};
+var $=function(i){return document.getElementById(i)};
+function t(){return T[$("langue").value]}
+function lire(){try{return JSON.parse(localStorage.getItem("docs"))||[]}catch(e){return[]}}
+function ecrire(d){try{localStorage.setItem("docs",JSON.stringify(d))}catch(e){}}
+var ids={};
+function garder(el,titre){var d=lire(),x=d.find(function(a){return a.id==ids[el]});
+ if(!x){x={id:ids[el]=Date.now(),el:el,titre:titre};d.unshift(x)}x.texte=$(el).innerText;ecrire(d.slice(0,50))}
+function barre(el){return '<div class="actions" id="a-'+el+'" hidden><button data-a="edit" data-d="'+el+'"></button><button class="second" data-a="copie" data-d="'+el+'"></button><button data-a="pdf" data-d="'+el+'"></button></div>'}
 
+var carte=document.querySelector(".carte"),tete=document.querySelector("header");
+document.querySelector("nav").insertAdjacentHTML("beforeend",'<div id="menu">'+[0,1,2,3,4].map(function(i){return '<button data-v="'+i+'"></button>'}).join("")+'</div>');
+tete.insertAdjacentHTML("beforeend",'<button id="bcv" class="second" style="width:auto;padding:13px 28px"></button>');
+document.querySelector("footer").insertAdjacentHTML("beforebegin",
+'<section id="acc" class="boite"><h2 id="h-types"></h2><div class="grille" id="grille"></div><h2 id="h-how"></h2><ol id="pas"></ol></section>'+
+'<section id="s-cv" class="carte"><h2></h2><div id="champs"></div><button id="voir"></button><div id="cvdoc"></div>'+barre("cvdoc")+'</section>'+
+'<section id="s-h" class="carte"><h2></h2><input id="q"><div id="liste"></div></section>'+
+'<section id="s-p" class="carte"><h2></h2><button id="th"></button><button id="vider"></button><p id="note"></p></section>');
+$("btnCopier").hidden=true;$("lettre").insertAdjacentHTML("afterend",barre("lettre"));
+for(var i=0;i<7;i++)$("champs").insertAdjacentHTML("beforeend",i<2?'<input>':'<textarea></textarea>');
+
+function aller(v){v=v===undefined?1:v;
+ [[tete,$("acc"),$("infos")],[carte],[$("s-cv")],[$("s-h")],[$("s-p")]].forEach(function(g,i){g.forEach(function(e){e.hidden=i!=v;e.classList.add("vue")})});
+ document.querySelectorAll("#menu button").forEach(function(b,i){b.className=i==v?"on":""});
+ if(v==3)liste();window.scrollTo(0,0)}
+function liste(){var q=$("q").value.toLowerCase(),d=lire().filter(function(a){return(a.titre+a.texte).toLowerCase().includes(q)});
+ $("liste").innerHTML="";if(!d.length)$("liste").textContent=t().vide;
+ d.forEach(function(a){var e=document.createElement("div");e.innerHTML='<p></p><div class="actions"><button></button><button></button><button></button></div>';
+  e.querySelector("p").textContent=a.titre;var b=e.querySelectorAll("button");[t().open,t().ren,t().del].forEach(function(n,i){b[i].textContent=n});
+  b[0].onclick=function(){ids[a.el]=a.id;aller(a.el=="cvdoc"?2:1);$(a.el).innerText=a.texte;$("a-"+a.el).hidden=false};
+  b[1].onclick=function(){var n=prompt(t().ren,a.titre);if(n){var all=lire();all.find(function(x){return x.id==a.id}).titre=n;ecrire(all);liste()}};
+  b[2].onclick=function(){if(confirm(t().sur)){ecrire(lire().filter(function(x){return x.id!=a.id}));liste()}};
+  $("liste").appendChild(e)})}
+
+var maj0=maj;maj=function(){maj0();var x=t(),l=L[$("langue").value];
+ document.querySelectorAll("#menu button").forEach(function(b,i){b.textContent=x.menu[i]});
+ $("bcv").textContent=x.cv;$("voir").textContent=x.voir;$("h-types").textContent=x.types;$("h-how").textContent=x.how;
+ $("pas").innerHTML=x.steps.map(function(s){return"<li>"+s+"</li>"}).join("");
+ $("grille").innerHTML="";l.types.forEach(function(n,i){var b=document.createElement("button");b.textContent=n;b.onclick=function(){$("type").selectedIndex=i;aller(1)};$("grille").appendChild(b)});
+ document.querySelectorAll("#champs>*").forEach(function(e,i){e.placeholder=x.champs[i]});
+ [["s-cv",2],["s-h",3],["s-p",4]].forEach(function(p){$(p[0]).querySelector("h2").textContent=x.menu[p[1]]});
+ document.querySelectorAll("[data-a]").forEach(function(b){b.textContent=x[b.dataset.a]});
+ $("q").placeholder=x.search;$("th").textContent=x.theme;$("vider").textContent=x.clear;$("note").textContent=x.note;
+ $("a-lettre").hidden=true};
+var faire0=faire;faire=function(){faire0();delete ids.lettre;$("a-lettre").hidden=false;garder("lettre",$("type").selectedOptions[0].text+" · "+new Date().toLocaleDateString())};
+$("voir").onclick=function(){var x=t(),v=[].map.call(document.querySelectorAll("#champs>*"),function(e){return e.value.trim()});
+ var s=v.map(function(a,i){return a?(i<2?a:x.champs[i].toUpperCase()+"\n"+a+"\n"):""}).filter(Boolean).join("\n");
+ if(!s)return;$("cvdoc").innerText=s;$("a-cvdoc").hidden=false;garder("cvdoc","CV · "+(v[0]||new Date().toLocaleDateString()))};
+document.addEventListener("click",function(ev){var b=ev.target,a=b.dataset.a,el=b.dataset.d;
+ if(b.dataset.v)aller(+b.dataset.v);if(!a)return;var z=$(el);
+ if(a=="edit"){var on=z.contentEditable!="true";z.contentEditable=on;b.textContent=on?t().fin:t().edit;if(on)z.focus();else garder(el,"Document")}
+ if(a=="copie")navigator.clipboard.writeText(z.innerText).then(function(){alert(t().ok)});
+ if(a=="pdf"){document.querySelectorAll(".print").forEach(function(e){e.classList.remove("print")});z.classList.add("print");window.print()}});
+$("bcv").onclick=function(){aller(2)};$("creer").onclick=function(){aller(1)};$("q").oninput=liste;$("th").onclick=theme;
+$("vider").onclick=function(){if(confirm(t().sur)){ecrire([]);ids={}}};
+maj();aller(0);
+</script>
     maj();
   </script>
 </body>
