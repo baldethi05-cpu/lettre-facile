@@ -451,3 +451,45 @@ maj();
 </script>
 </body>
 </html>
+<!-- DÉBUT DE L’AJOUT -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap');
+body,body.clair,header h1{font-family:Montserrat,system-ui,sans-serif}
+nav,footer{background:#020c36}
+header,#home .haut{background:linear-gradient(135deg,#020c36 40%,#0a1f6e)}
+header h1 b{color:#06b5ff}
+button,#cherche button{background:#0650f5}
+.logo img{height:32px}
+.scene img{display:block;width:100%;border-radius:20px}
+.cinq button{border-radius:16px}
+.bloc.nuit{background:linear-gradient(140deg,#020c36,#3b1c9e)}
+</style>
+<script>
+(function(){
+  var s=document.querySelector(".logo svg");
+  if(s){
+    var i=new Image();
+    i.alt="DOCIA";
+    i.onload=function(){
+      s.replaceWith(i);
+      document.querySelector(".logo>span>b").hidden=true;
+    };
+    i.src="docia-logo.png";
+  }
+  var c=document.querySelector(".scene");
+  if(c){
+    var h=new Image();
+    h.alt="";
+    h.onload=function(){
+      c.replaceChildren(h);
+      c.style.height="auto";
+    };
+    h.src="docia-hero.jpg";
+  }
+})();
+</script>
+<!-- FIN DE L’AJOUT -->
+
+</body>
+</html>
+
