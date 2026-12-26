@@ -188,10 +188,94 @@ nav{flex-wrap:wrap;gap:8px} #menu{display:flex;flex-wrap:wrap;gap:6px;width:100%
 </style>
 <script>
 var T={
-fr:{menu:["Accueil","Lettres","Créer un CV","Historique","Paramètres"],cv:"Créer mon CV",types:"Les types de lettres",how:"Comment ça marche ?",steps:["Choisis une langue et un type","Remplis les informations","Vérifie, modifie, puis copie ou télécharge"],champs:["Nom complet","Contact","Profil","Expériences","Formations","Compétences","Langues"],voir:"Voir mon CV",edit:"Modifier",fin:"Terminer",copie:"Copier",ok:"Copié !",pdf:"PDF",search:"Rechercher",vide:"Aucun document",open:"Ouvrir",ren:"Renommer",del:"Supprimer",sur:"Confirmer la suppression ?",theme:"Mode clair / sombre",clear:"Effacer tout l'historique",note:"L'historique reste sur cet appareil."},
-en:{menu:["Home","Letters","Create a CV","History","Settings"],cv:"Create my CV",types:"Letter types",how:"How does it work?",steps:["Choose a language and a type","Fill in the details","Check, edit, then copy or download"],champs:["Full name","Contact","Profile","Experience","Education","Skills","Languages"],voir:"Preview my CV",edit:"Edit",fin:"Done",copie:"Copy",ok:"Copied!",pdf:"PDF",search:"Search",vide:"No documents",open:"Open",ren:"Rename",del:"Delete",sur:"Confirm deletion?",theme:"Light / dark mode",clear:"Clear all history",note:"History stays on this device."},
-es:{menu:["Inicio","Cartas","Crear un CV","Historial","Ajustes"],cv:"Crear mi CV",types:"Tipos de cartas",how:"¿Cómo funciona?",steps:["Elige un idioma y un tipo","Completa los datos","Revisa, edita, y copia o descarga"],champs:["Nombre completo","Contacto","Perfil","Experiencia","Formación","Competencias","Idiomas"],voir:"Ver mi CV",edit:"Editar",fin:"Listo",copie:"Copiar",ok:"¡Copiado!",pdf:"PDF",search:"Buscar",vide:"Sin documentos",open:"Abrir",ren:"Renombrar",del:"Borrar",sur:"¿Confirmar el borrado?",theme:"Modo claro / oscuro",clear:"Borrar el historial",note:"El historial queda en este dispositivo."},
-pt:{menu:["Início","Cartas","Criar um CV","Histórico","Definições"],cv:"Criar o meu CV",types:"Tipos de cartas",how:"Como funciona?",steps:["Escolhe uma língua e um tipo","Preenche os dados","Verifica, edita e copia ou descarrega"],champs:["Nome completo","Contacto","Perfil","Experiência","Formação","Competências","Línguas"],voir:"Ver o meu CV",edit:"Editar",fin:"Concluir",copie:"Copiar",ok:"Copiado!",pdf:"PDF",search:"Pesquisar",vide:"Sem documentos",open:"Abrir",ren:"Mudar nome",del:"Apagar",sur:"Confirmar?",theme:"Modo claro / escuro",clear:"Apagar o histórico",note:"O histórico fica neste dispositivo."}};
+fr:{menu:["Accueil","Lettres","Créer un CV","Historique","Paramètres"],cv:"Créer mon CV",types:"Les types de lettres",how:"Comment ça marche ?",steps:["Choisis une langue et un type","Remplis les informations","Vérifie, modifie, puis copie ou télécharge"],sexe:["Femme","Homme"],champs:["Nom complet","Email","Téléphone / Contact","Profil : écris tes qualités (motivé, courageux, sérieux...)","Expériences","Formations","Compétences","Langues"],titres:["","","","Résumé professionnel","Expériences professionnelles","Formations","Compétences","Langues"],voir:"Voir mon CV",edit:"Modifier",fin:"Terminer",copie:"Copier",ok:"Copié !",pdf:"PDF",search:"Rechercher",vide:"Aucun document",open:"Ouvrir",ren:"Renommer",del:"Supprimer",sur:"Confirmer la suppression ?",theme:"Mode clair / sombre",clear:"Effacer tout l'historique",note:"L'historique reste sur cet appareil."},
+en:{menu:["Home","Letters","Create a CV","History","Settings"],cv:"Create my CV",types:"Letter types",how:"How does it work?",steps:["Choose a language and a type","Fill in the details","Check, edit, then copy or download"],sexe:["Woman","Man"],champs:["Full name","Email","Phone / Contact","Profile: write your qualities (motivated, brave, serious...)","Experience","Education","Skills","Languages"],titres:["","","","Professional summary","Work experience","Education","Skills","Languages"],voir:"Preview my CV",edit:"Edit",fin:"Done",copie:"Copy",ok:"Copied!",pdf:"PDF",search:"Search",vide:"No documents",open:"Open",ren:"Rename",del:"Delete",sur:"Confirm deletion?",theme:"Light / dark mode",clear:"Clear all history",note:"History stays on this device."},
+es:{menu:["Inicio","Cartas","Crear un CV","Historial","Ajustes"],cv:"Crear mi CV",types:"Tipos de cartas",how:"¿Cómo funciona?",steps:["Elige un idioma y un tipo","Completa los datos","Revisa, edita, y copia o descarga"],sexe:["Mujer","Hombre"],champs:["Nombre completo","Correo electrónico","Teléfono / Contacto","Perfil: escribe tus cualidades (motivado, valiente, serio...)","Experiencia","Formación","Competencias","Idiomas"],titres:["","","","Resumen profesional","Experiencia profesional","Formación","Competencias","Idiomas"],voir:"Ver mi CV",edit:"Editar",fin:"Listo",copie:"Copiar",ok:"¡Copiado!",pdf:"PDF",search:"Buscar",vide:"Sin documentos",open:"Abrir",ren:"Renombrar",del:"Borrar",sur:"¿Confirmar el borrado?",theme:"Modo claro / oscuro",clear:"Borrar el historial",note:"El historial queda en este dispositivo."},
+pt:{menu:["Início","Cartas","Criar um CV","Histórico","Definições"],cv:"Criar o meu CV",types:"Tipos de cartas",how:"Como funciona?",steps:["Escolhe uma língua e um tipo","Preenche os dados","Verifica, edita e copia ou descarrega"],sexe:["Mulher","Homem"],champs:["Nome completo","Email","Telefone / Contacto","Perfil: escreve as tuas qualidades (motivado, corajoso, sério...)","Experiência","Formação","Competências","Línguas"],titres:["","","","Resumo profissional","Experiência profissional","Formação","Competências","Línguas"],voir:"Ver o meu CV",edit:"Editar",fin:"Concluir",copie:"Copiar",ok:"Copiado!",pdf:"PDF",search:"Pesquisar",vide:"Sem documentos",open:"Abrir",ren:"Mudar nome",del:"Apagar",sur:"Confirmar?",theme:"Modo claro / escuro",clear:"Apagar o histórico",note:"O histórico fica neste dispositivo."}};
+
+var Q={
+fr:{
+ intro:{m:function(n){return n+" est un candidat qui souhaite mettre ses compétences au service de votre entreprise."},f:function(n){return n+" est une candidate qui souhaite mettre ses compétences au service de votre entreprise."}},
+ outro:{m:"Disponible rapidement, il serait ravi d'échanger avec vous lors d'un entretien.",f:"Disponible rapidement, elle serait ravie d'échanger avec vous lors d'un entretien."},
+ defaut:{m:"Il s'investit pleinement dans chaque mission et cherche toujours à progresser.",f:"Elle s'investit pleinement dans chaque mission et cherche toujours à progresser."},
+ q:[
+ [/motiv/i,{m:"Très motivé, il s'engage avec énergie et enthousiasme dans chaque projet.",f:"Très motivée, elle s'engage avec énergie et enthousiasme dans chaque projet."}],
+ [/courag|brave/i,{m:"Courageux, il relève les défis sans hésiter et ne recule pas devant l'effort.",f:"Courageuse, elle relève les défis sans hésiter et ne recule pas devant l'effort."}],
+ [/s[ée]rieu|fiable/i,{m:"Sérieux et fiable, il respecte ses engagements et mène son travail jusqu'au bout.",f:"Sérieuse et fiable, elle respecte ses engagements et mène son travail jusqu'au bout."}],
+ [/curieu|apprend|appren/i,{m:"Curieux de nature, il apprend vite et aime découvrir de nouvelles méthodes.",f:"Curieuse de nature, elle apprend vite et aime découvrir de nouvelles méthodes."}],
+ [/autonom/i,{m:"Autonome, il sait organiser son travail et prendre des initiatives utiles.",f:"Autonome, elle sait organiser son travail et prendre des initiatives utiles."}],
+ [/rigou|organis/i,{m:"Rigoureux et organisé, il soigne les détails et garantit un travail de qualité.",f:"Rigoureuse et organisée, elle soigne les détails et garantit un travail de qualité."}],
+ [/ponctu/i,{m:"Ponctuel, il respecte les horaires et les délais qui lui sont donnés.",f:"Ponctuelle, elle respecte les horaires et les délais qui lui sont donnés."}],
+ [/[ée]quipe|collab|sociable/i,{m:"Doté d'un bon esprit d'équipe, il sait collaborer et communiquer avec tous.",f:"Dotée d'un bon esprit d'équipe, elle sait collaborer et communiquer avec tous."}],
+ [/adapt|flexib/i,{m:"Adaptable, il s'intègre rapidement dans un nouvel environnement.",f:"Adaptable, elle s'intègre rapidement dans un nouvel environnement."}],
+ [/cr[ée]atif|cr[ée]ativ/i,{m:"Créatif, il propose des idées nouvelles et des solutions originales.",f:"Créative, elle propose des idées nouvelles et des solutions originales."}],
+ [/travailleu|perse[vé]/i,{m:"Persévérant, il ne se décourage pas et va au bout de ses objectifs.",f:"Persévérante, elle ne se décourage pas et va au bout de ses objectifs."}]
+ ]},
+en:{
+ intro:{m:function(n){return n+" is a candidate who wants to put their skills to work for your company."},f:function(n){return n+" is a candidate who wants to put their skills to work for your company."}},
+ outro:{m:"Available soon, they would be delighted to discuss the role with you in an interview.",f:"Available soon, they would be delighted to discuss the role with you in an interview."},
+ defaut:{m:"They commit fully to every task and always look to improve.",f:"They commit fully to every task and always look to improve."},
+ q:[
+ [/motiv/i,"Highly motivated, they bring energy and enthusiasm to every project."],
+ [/courag|brave/i,"Brave, they take on challenges without hesitation and never shy away from effort."],
+ [/serious|reliab/i,"Serious and reliable, they keep their commitments and see their work through."],
+ [/curio|learn/i,"Naturally curious, they learn fast and enjoy discovering new methods."],
+ [/autonom|independ/i,"Independent, they organise their own work and take useful initiative."],
+ [/rigou|organi|thorough/i,"Rigorous and organised, they care about details and deliver quality work."],
+ [/punctu/i,"Punctual, they respect schedules and deadlines."],
+ [/team|collab|sociable/i,"A strong team player, they collaborate and communicate well with everyone."],
+ [/adapt|flexib/i,"Adaptable, they settle quickly into a new environment."],
+ [/creativ/i,"Creative, they offer fresh ideas and original solutions."],
+ [/persever|determin|hard/i,"Persevering, they never give up and always reach their goals."]
+ ]},
+es:{
+ intro:{m:function(n){return n+" es un candidato que desea poner sus competencias al servicio de su empresa."},f:function(n){return n+" es una candidata que desea poner sus competencias al servicio de su empresa."}},
+ outro:{m:"Disponible de inmediato, le encantaría hablar con usted en una entrevista.",f:"Disponible de inmediato, le encantaría hablar con usted en una entrevista."},
+ defaut:{m:"Se implica plenamente en cada tarea y busca siempre mejorar.",f:"Se implica plenamente en cada tarea y busca siempre mejorar."},
+ q:[
+ [/motiv/i,{m:"Muy motivado, se entrega con energía y entusiasmo a cada proyecto.",f:"Muy motivada, se entrega con energía y entusiasmo a cada proyecto."}],
+ [/valient|corajud|coraje/i,{m:"Valiente, afronta los retos sin dudar y no teme el esfuerzo.",f:"Valiente, afronta los retos sin dudar y no teme el esfuerzo."}],
+ [/seri|fiable|responsab/i,{m:"Serio y fiable, cumple sus compromisos y termina su trabajo.",f:"Seria y fiable, cumple sus compromisos y termina su trabajo."}],
+ [/curios|aprend/i,{m:"Curioso por naturaleza, aprende rápido y disfruta descubriendo nuevos métodos.",f:"Curiosa por naturaleza, aprende rápido y disfruta descubriendo nuevos métodos."}],
+ [/aut[óo]nom/i,{m:"Autónomo, organiza su trabajo y toma iniciativas útiles.",f:"Autónoma, organiza su trabajo y toma iniciativas útiles."}],
+ [/riguro|organiz/i,{m:"Riguroso y organizado, cuida los detalles y garantiza un trabajo de calidad.",f:"Rigurosa y organizada, cuida los detalles y garantiza un trabajo de calidad."}],
+ [/puntual/i,{m:"Puntual, respeta los horarios y los plazos.",f:"Puntual, respeta los horarios y los plazos."}],
+ [/equipo|colabor|sociable/i,{m:"Con buen espíritu de equipo, sabe colaborar y comunicarse con todos.",f:"Con buen espíritu de equipo, sabe colaborar y comunicarse con todos."}],
+ [/adapt|flexib/i,{m:"Adaptable, se integra rápidamente en un nuevo entorno.",f:"Adaptable, se integra rápidamente en un nuevo entorno."}],
+ [/creativ/i,{m:"Creativo, aporta ideas nuevas y soluciones originales.",f:"Creativa, aporta ideas nuevas y soluciones originales."}],
+ [/perseve|constan/i,{m:"Perseverante, no se rinde y alcanza sus objetivos.",f:"Perseverante, no se rinde y alcanza sus objetivos."}]
+ ]},
+pt:{
+ intro:{m:function(n){return n+" é um candidato que deseja colocar as suas competências ao serviço da sua empresa."},f:function(n){return n+" é uma candidata que deseja colocar as suas competências ao serviço da sua empresa."}},
+ outro:{m:"Disponível de imediato, teria todo o gosto em conversar consigo numa entrevista.",f:"Disponível de imediato, teria todo o gosto em conversar consigo numa entrevista."},
+ defaut:{m:"Empenha-se totalmente em cada tarefa e procura sempre melhorar.",f:"Empenha-se totalmente em cada tarefa e procura sempre melhorar."},
+ q:[
+ [/motiv/i,{m:"Muito motivado, dedica-se com energia e entusiasmo a cada projeto.",f:"Muito motivada, dedica-se com energia e entusiasmo a cada projeto."}],
+ [/coraj|corajos|valent/i,{m:"Corajoso, enfrenta os desafios sem hesitar e não teme o esforço.",f:"Corajosa, enfrenta os desafios sem hesitar e não teme o esforço."}],
+ [/s[ée]rio|fi[áa]vel|respons/i,{m:"Sério e fiável, cumpre os seus compromissos e conclui o seu trabalho.",f:"Séria e fiável, cumpre os seus compromissos e conclui o seu trabalho."}],
+ [/curios|aprend/i,{m:"Curioso por natureza, aprende depressa e gosta de descobrir novos métodos.",f:"Curiosa por natureza, aprende depressa e gosta de descobrir novos métodos."}],
+ [/aut[óo]nom/i,{m:"Autónomo, organiza o seu trabalho e toma iniciativas úteis.",f:"Autónoma, organiza o seu trabalho e toma iniciativas úteis."}],
+ [/rigoro|organiz/i,{m:"Rigoroso e organizado, cuida dos detalhes e garante um trabalho de qualidade.",f:"Rigorosa e organizada, cuida dos detalhes e garante um trabalho de qualidade."}],
+ [/pontua/i,{m:"Pontual, respeita os horários e os prazos.",f:"Pontual, respeita os horários e os prazos."}],
+ [/equipa|colabor|sociável|sociavel/i,{m:"Com bom espírito de equipa, sabe colaborar e comunicar com todos.",f:"Com bom espírito de equipa, sabe colaborar e comunicar com todos."}],
+ [/adapt|flexí|flexi/i,{m:"Adaptável, integra-se rapidamente num novo ambiente.",f:"Adaptável, integra-se rapidamente num novo ambiente."}],
+ [/criativ/i,{m:"Criativo, apresenta ideias novas e soluções originais.",f:"Criativa, apresenta ideias novas e soluções originais."}],
+ [/persever|determin/i,{m:"Perseverante, não desiste e atinge os seus objetivos.",f:"Perseverante, não desiste e atinge os seus objetivos."}]
+ ]}};
+
+// choisit la version m ou f (si c'est une simple phrase, on la garde)
+function G(x,g){return (x&&typeof x=="object")?x[g]:x}
+
+function resume(code,nom,perfil,g){
+ var q=Q[code],f=[],i;
+ f.push(G(q.intro,g)(nom||"—"));
+ for(i=0;i<q.q.length;i++){if(q.q[i][0].test(perfil))f.push(G(q.q[i][1],g))}
+ if(f.length==1)f.push(G(q.defaut,g));
+ if(f.length>9)f=f.slice(0,9);
+ f.push(G(q.outro,g));
+ return f.join("\n")}
+
+
 var $=function(i){return document.getElementById(i)};
 function t(){return T[$("langue").value]}
 function lire(){try{return JSON.parse(localStorage.getItem("docs"))||[]}catch(e){return[]}}
@@ -210,7 +294,9 @@ document.querySelector("footer").insertAdjacentHTML("beforebegin",
 '<section id="s-h" class="carte"><h2></h2><input id="q"><div id="liste"></div></section>'+
 '<section id="s-p" class="carte"><h2></h2><button id="th"></button><button id="vider"></button><p id="note"></p></section>');
 $("btnCopier").hidden=true;$("lettre").insertAdjacentHTML("afterend",barre("lettre"));
-for(var i=0;i<7;i++)$("champs").insertAdjacentHTML("beforeend",i<2?'<input>':'<textarea></textarea>');
+for(var i=0;i<8;i++)$("champs").insertAdjacentHTML("beforeend",i<3?'<input>':'<textarea></textarea>');
+$("champs").querySelectorAll("input")[1].type="email";
+$("champs").insertAdjacentHTML("afterbegin",'<select id="sexe"><option value="f"></option><option value="m"></option></select>');
 
 function aller(v){v=v===undefined?1:v;
  [[tete,$("acc"),$("infos")],[carte],[$("s-cv")],[$("s-h")],[$("s-p")]].forEach(function(g,i){g.forEach(function(e){e.hidden=i!=v;e.classList.add("vue")})});
@@ -230,15 +316,25 @@ var maj0=maj;maj=function(){maj0();var x=t(),l=L[$("langue").value];
  $("bcv").textContent=x.cv;$("voir").textContent=x.voir;$("h-types").textContent=x.types;$("h-how").textContent=x.how;
  $("pas").innerHTML=x.steps.map(function(s){return"<li>"+s+"</li>"}).join("");
  $("grille").innerHTML="";l.types.forEach(function(n,i){var b=document.createElement("button");b.textContent=n;b.onclick=function(){$("type").selectedIndex=i;aller(1)};$("grille").appendChild(b)});
- document.querySelectorAll("#champs>*").forEach(function(e,i){e.placeholder=x.champs[i]});
+ document.querySelectorAll("#champs>input,#champs>textarea").forEach(function(e,i){e.placeholder=x.champs[i]});
+ $("sexe").options[0].text=x.sexe[0];$("sexe").options[1].text=x.sexe[1];
  [["s-cv",2],["s-h",3],["s-p",4]].forEach(function(p){$(p[0]).querySelector("h2").textContent=x.menu[p[1]]});
  document.querySelectorAll("[data-a]").forEach(function(b){b.textContent=x[b.dataset.a]});
  $("q").placeholder=x.search;$("th").textContent=x.theme;$("vider").textContent=x.clear;$("note").textContent=x.note;
  $("a-lettre").hidden=true};
 var faire0=faire;faire=function(){faire0();delete ids.lettre;$("a-lettre").hidden=false;garder("lettre",$("type").selectedOptions[0].text+" · "+new Date().toLocaleDateString())};
-$("voir").onclick=function(){var x=t(),v=[].map.call(document.querySelectorAll("#champs>*"),function(e){return e.value.trim()});
- var s=v.map(function(a,i){return a?(i<2?a:x.champs[i].toUpperCase()+"\n"+a+"\n"):""}).filter(Boolean).join("\n");
- if(!s)return;$("cvdoc").innerText=s;$("a-cvdoc").hidden=false;garder("cvdoc","CV · "+(v[0]||new Date().toLocaleDateString()))};
+
+$("voir").onclick=function(){var x=t(),code=$("langue").value,
+ v=[].map.call(document.querySelectorAll("#champs>input,#champs>textarea"),function(e){return e.value.trim()}),g=$("sexe").value;
+ if(!v.join(""))return;
+ var nom=v[0],mail=v[1],tel=v[2],perfil=v[3],s="";
+ if(nom)s+=nom.toUpperCase()+"\n";
+ var contact=[mail,tel].filter(Boolean).join("  ·  ");
+ if(contact)s+=contact+"\n";
+ s+="\n"+x.titres[3].toUpperCase()+"\n"+resume(code,nom,perfil,g)+"\n";
+ for(var i=4;i<8;i++){if(v[i])s+="\n"+x.titres[i].toUpperCase()+"\n"+v[i]+"\n"}
+ $("cvdoc").innerText=s;$("a-cvdoc").hidden=false;garder("cvdoc","CV · "+(nom||new Date().toLocaleDateString()))};
+
 document.addEventListener("click",function(ev){var b=ev.target,a=b.dataset.a,el=b.dataset.d;
  if(b.dataset.v)aller(+b.dataset.v);if(!a)return;var z=$(el);
  if(a=="edit"){var on=z.contentEditable!="true";z.contentEditable=on;b.textContent=on?t().fin:t().edit;if(on)z.focus();else garder(el,"Document")}
