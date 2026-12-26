@@ -55,3 +55,71 @@
         bonjour: "Bonjour", fin: "Cordialement,",
         corps: {
           conge: function(d) { return "Je me permets de vous écrire afin de solliciter un congé. " + d + "\n\nJe m'engage à organiser mon travail pour que mon absence ne cause aucun désagrément. Je reste disponible pour en discuter si nécessaire.\n\nJe vous remercie sincèrement de l'attention portée à ma demande."; },
+          rdv: function(d) { return "Je souhaiterais obtenir un rendez-vous avec vous. " + d + "\n\nJe m'adapterai volontiers à votre emploi du temps.\n\nJe vous remercie d'avance pour votre réponse."; },
+          candidature: function(d) { return "Je vous écris pour poser ma candidature. " + d + "\n\nJe suis sérieux, motivé et très désireux d'apprendre. Je serais heureux de vous rencontrer pour vous présenter mon projet et répondre à vos questions.\n\nJe vous remercie de l'attention portée à ma demande."; },
+          excuse: function(d) { return "Je tiens à vous présenter mes excuses les plus sincères. " + d + "\n\nJe comprends que cela ait pu vous gêner, et je prends mes responsabilités. Je ferai tout pour que cela ne se reproduise pas.\n\nMerci de votre compréhension."; }
+        }
+      },
+      en: {
+        sous: "A well-written letter in a few seconds",
+        types: ["Leave request", "Appointment request", "Job application", "Apology letter"],
+        nom: "Your name", dest: "Who is it for? (optional)", det: "Details: date, position, reason...",
+        creer: "Create my letter", copier: "Copy the letter", copie: "Letter copied!",
+        bonjour: "Hello", fin: "Sincerely,",
+        corps: {
+          conge: function(d) { return "I am writing to kindly request some time off. " + d + "\n\nI will organise my work so that my absence causes no inconvenience. I remain available to discuss this if needed.\n\nThank you sincerely for considering my request."; },
+          rdv: function(d) { return "I would like to request an appointment with you. " + d + "\n\nI am happy to adapt to your schedule.\n\nThank you in advance for your reply."; },
+          candidature: function(d) { return "I am writing to apply. " + d + "\n\nI am serious, motivated and eager to learn. I would be glad to meet you, present my project and answer your questions.\n\nThank you for considering my application."; },
+          excuse: function(d) { return "I would like to offer you my sincere apologies. " + d + "\n\nI understand this may have caused you trouble, and I take responsibility. I will do my best so that it does not happen again.\n\nThank you for your understanding."; }
+        }
+      },
+      es: {
+        sous: "Una carta bien escrita en unos segundos",
+        types: ["Solicitud de permiso", "Solicitud de cita", "Candidatura", "Carta de disculpa"],
+        nom: "Tu nombre", dest: "¿Para quién? (opcional)", det: "Detalles: fecha, puesto, motivo...",
+        creer: "Crear mi carta", copier: "Copiar la carta", copie: "¡Carta copiada!",
+        bonjour: "Hola", fin: "Atentamente,",
+        corps: {
+          conge: function(d) { return "Le escribo para solicitar amablemente un permiso. " + d + "\n\nMe comprometo a organizar mi trabajo para que mi ausencia no cause molestias. Quedo disponible para hablarlo si es necesario.\n\nLe agradezco sinceramente la atención a mi solicitud."; },
+          rdv: function(d) { return "Quisiera solicitar una cita con usted. " + d + "\n\nMe adaptaré con gusto a su horario.\n\nLe agradezco de antemano su respuesta."; },
+          candidature: function(d) { return "Le escribo para presentar mi candidatura. " + d + "\n\nSoy serio, motivado y tengo muchas ganas de aprender. Me encantaría reunirme con usted para presentarle mi proyecto y responder a sus preguntas.\n\nLe agradezco la atención a mi solicitud."; },
+          excuse: function(d) { return "Quiero presentarle mis más sinceras disculpas. " + d + "\n\nEntiendo que esto pudo molestarle y asumo mi responsabilidad. Haré todo lo posible para que no vuelva a ocurrir.\n\nGracias por su comprensión."; }
+        }
+      }
+    };
+
+    function maj() {
+      var l = L[document.getElementById("langue").value];
+      document.getElementById("sous").innerText = l.sous;
+      var opts = document.getElementById("type").options;
+      for (var i = 0; i < opts.length; i++) { opts[i].text = l.types[i]; }
+      document.getElementById("nom").placeholder = l.nom;
+      document.getElementById("dest").placeholder = l.dest;
+      document.getElementById("details").placeholder = l.det;
+      document.getElementById("btnCreer").innerText = l.creer;
+      document.getElementById("btnCopier").innerText = l.copier;
+      document.getElementById("lettre").innerText = "";
+    }
+
+    function faire() {
+      var l = L[document.getElementById("langue").value];
+      var type = document.getElementById("type").value;
+      var nom = document.getElementById("nom").value;
+      var dest = document.getElementById("dest").value;
+      var d = document.getElementById("details").value.trim();
+      if (d != "" && !/[.!?]$/.test(d)) { d = d + "."; }
+      var salut = l.bonjour + (dest ? " " + dest : "") + ",";
+      document.getElementById("lettre").innerText =
+        salut + "\n\n" + l.corps[type](d) + "\n\n" + l.fin + "\n" + nom;
+    }
+
+    function copier() {
+      var l = L[document.getElementById("langue").value];
+      navigator.clipboard.writeText(document.getElementById("lettre").innerText);
+      alert(l.copie);
+    }
+
+    maj();
+  </script>
+</body>
+</html>
