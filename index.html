@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DOCIA</title><meta name="google-site-verification" content="W4vs9a-IiOjWfllaXzM65YSQlj9WzVSvVdo7xTC0Cl4" />
-  <meta name="description" content="DOCIA : crée gratuitement une lettre de congé, de rendez-vous, de candidature ou d'excuse, en français, anglais, espagnol et portugais.">
+  <meta name="description" content="DOCIA : crée gratuitement une lettre de congé, de rendez-vous, de candidature ou d'excuse, en français, anglais, espagnol, portugais et allemand.">
   <style>
     * { box-sizing: border-box; }
     body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; min-height: 100vh; background: linear-gradient(160deg, #0f172a, #312e81 60%, #581c87); color: #e5e7eb; padding: 20px; }
@@ -344,100 +344,110 @@ $("bcv").onclick=function(){aller(2)};$("creer").onclick=function(){aller(1)};$(
 $("vider").onclick=function(){if(confirm(t().sur)){ecrire([]);ids={}}};
 maj();aller(0);
 </script>
+<style>
+body,body.clair{padding:0;background:#eef1fb;color:#14183a;font-family:"Segoe UI",system-ui,sans-serif}
+body.clair{background:#fff}
+nav{position:sticky;top:0;z-index:20;max-width:none;background:#070c33;color:#fff;padding:10px 4vw;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;margin-right:auto;font-size:21px}.logo small{display:block;font-size:10px;font-weight:400;opacity:.8}
+nav #langue{width:auto;margin:0;padding:7px 10px;font-size:14px;border-radius:20px;color:#fff;background:#111a55}
+nav>button{background:#111a55}
+#menu{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center}#menu button{flex:0 0 auto;background:none;color:#fff;font-size:14px}
+header,#home .haut{background:radial-gradient(circle at 80% 30%,#4b2bd6 0,transparent 45%),radial-gradient(circle at 60% 90%,#0891b2 0,transparent 35%),#08104a;color:#fff}
+header{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;text-align:left;padding:30px 5vw;align-items:center}
+header::before{display:none}header h1,body.clair header h1{font-size:clamp(30px,4.6vw,58px);background:none;color:#fff}header h1 b{color:#22e0ee}
+header p,body.clair header p{color:#dbe1ff;font-size:17px}#creer,#bcv{display:none}
+#bienvenue{display:inline-block;border:1px solid #6d6af0;border-radius:20px;padding:6px 14px;margin-bottom:14px;font-size:14px}
+#cherche{display:flex;background:#fff;border-radius:30px;margin-top:16px;overflow:hidden}
+#cherche input{margin:0;border:0;color:#14183a;background:#fff;min-width:0}#cherche button{width:auto;margin:0;border-radius:30px;background:linear-gradient(90deg,#0ea5e9,#7c3aed)}
+#res button{background:#111a55;text-align:left;font-size:14px}
+.scene{position:relative;height:250px}.ecran{position:absolute;left:18%;top:30px;width:62%;height:165px;border:7px solid #1f2552;border-radius:12px;background:linear-gradient(135deg,#0b1466,#3b1c9e);display:grid;place-content:center;text-align:center;font-size:24px;font-weight:700;box-shadow:0 0 50px #5b5cf6}
+.socle{position:absolute;left:11%;top:195px;width:76%;height:12px;border-radius:0 0 20px 20px;background:#9aa3d8}
+.scene i{position:absolute;font-style:normal;font-size:30px;padding:10px;border-radius:14px;background:linear-gradient(135deg,#3b82f6,#7c3aed);animation:flotte 5s ease-in-out infinite alternate}
+@keyframes flotte{to{transform:translateY(-10px)}}
+#home .haut{padding:0 5vw 24px}.cinq{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cinq button{display:flex;gap:10px;align-items:center;text-align:left;background:rgba(255,255,255,.09);border:1px solid #ffffff30;margin:0;padding:12px;font-size:14px}
+.cinq i{font-style:normal;font-size:22px;padding:9px;border-radius:12px}.cinq small{display:block;font-weight:400;opacity:.8}.cinq b{flex:1}
+.trois{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:14px;padding:18px 5vw}
+.bloc{background:#fff;color:#14183a;border-radius:14px;padding:18px;box-shadow:0 6px 20px #1a237e1a}.bloc h3{margin-top:0}.bloc ul{padding:0;list-style:none;line-height:2}
+.bloc.nuit{background:linear-gradient(140deg,#08104a,#4c1d95);color:#fff}.nuit button{background:none;text-align:left;padding:8px 0;margin:0}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.minis button{background:#eef1fb;color:#14183a;font-size:13px;padding:8px}.minis span{display:block;font-size:34px;padding:14px;border-radius:10px;background:linear-gradient(135deg,#c7d2fe,#a5f3fc)}
+.carte,body.clair .carte{background:#fff;color:#14183a;border-color:#dbe0f5;margin:20px auto;width:calc(100% - 24px)}
+.carte select,.carte input,.carte textarea{color:#14183a;background:#f6f7fd;border-color:#c7cdf0}.carte ::placeholder{color:#6b7280}
+.boite{padding:0 12px}.infos{display:none}footer{max-width:none;margin:0;background:#070c33;color:#fff;padding:20px}
+@media(max-width:850px){header{grid-template-columns:1fr}.cinq,.trois{grid-template-columns:1fr}#menu{justify-content:flex-start}.scene{height:220px}}
+</style>
+<script>
+var N={
+fr:["Bienvenue sur DOCIA","Votre allié pour rédiger, créer et <b>réussir !</b>","Des modèles de lettres, un créateur de CV et des outils gratuits.","Rechercher","Créez • Rédigez • Réussissez",["Outils","Guides","FAQ"],["Modèles de lettres","4 modèles","Créateur de CV","CV professionnel","Outils gratuits","2 outils","Guides et conseils","3 guides","Mes documents","Historique"],"Pourquoi choisir DOCIA ?",["Gratuit","Disponible en 4 langues","Simple à utiliser","Sur téléphone et ordinateur"],"Découvrir DOCIA","Nos guides","Accès rapide","Compter des mots","Convertir en majuscules / minuscules","Écris ton texte ici","mots","caractères",
+[["📄","Rédiger un CV efficace","Une page, des informations à jour, des expériences avec dates et résultats concrets. Relis avant d'envoyer."],["🤝","Réussir un entretien","Renseigne-toi sur l'entreprise, prépare deux exemples de ton travail et arrive dix minutes en avance."],["✉️","Lettre de motivation","Dis quel poste tu vises, ce que tu apportes et pourquoi cette entreprise. Reste court."]],
+[["Est-ce gratuit ?","Oui."],["Où sont mes documents ?","Dans ce navigateur, sur cet appareil."],["Puis-je modifier le texte ?","Oui, avec le bouton Modifier."]]],
+en:["Welcome to DOCIA","Your partner to write, create and <b>succeed!</b>","Letter templates, a CV builder and free tools.","Search","Create • Write • Succeed",["Tools","Guides","FAQ"],["Letter templates","4 templates","CV builder","Professional CV","Free tools","2 tools","Guides and tips","3 guides","My documents","History"],"Why choose DOCIA?",["Free","Available in 4 languages","Easy to use","On phone and computer"],"Discover DOCIA","Our guides","Quick access","Count words","Upper / lower case","Type your text here","words","characters",
+[["📄","Write a strong CV","One page, up-to-date details, experience with dates and concrete results. Proofread it."],["🤝","Succeed at interviews","Research the company, prepare two examples of your work and arrive ten minutes early."],["✉️","Cover letter","Name the job, what you bring and why this company. Keep it short."]],
+[["Is it free?","Yes."],["Where are my documents?","In this browser, on this device."],["Can I edit the text?","Yes, with the Edit button."]]],
+es:["Bienvenido a DOCIA","Tu aliado para escribir, crear y <b>triunfar</b>","Modelos de cartas, un creador de CV y herramientas gratis.","Buscar","Crea • Escribe • Triunfa",["Herramientas","Guías","FAQ"],["Modelos de cartas","4 modelos","Creador de CV","CV profesional","Herramientas","2 herramientas","Guías y consejos","3 guías","Mis documentos","Historial"],"¿Por qué elegir DOCIA?",["Gratis","Disponible en 4 idiomas","Fácil de usar","En móvil y ordenador"],"Descubrir DOCIA","Nuestras guías","Acceso rápido","Contar palabras","Mayúsculas / minúsculas","Escribe tu texto aquí","palabras","caracteres",
+[["📄","Un CV eficaz","Una página, datos al día, experiencias con fechas y resultados concretos. Revísalo."],["🤝","La entrevista","Infórmate sobre la empresa, prepara dos ejemplos y llega diez minutos antes."],["✉️","Carta de motivación","Indica el puesto, lo que aportas y por qué esa empresa. Sé breve."]],
+[["¿Es gratis?","Sí."],["¿Dónde están mis documentos?","En este navegador, en este dispositivo."],["¿Puedo editar el texto?","Sí, con el botón Editar."]]],
+pt:["Bem-vindo à DOCIA","O teu aliado para escrever, criar e <b>vencer!</b>","Modelos de cartas, um criador de CV e ferramentas grátis.","Pesquisar","Cria • Escreve • Vence",["Ferramentas","Guias","FAQ"],["Modelos de cartas","4 modelos","Criador de CV","CV profissional","Ferramentas","2 ferramentas","Guias e conselhos","3 guias","Os meus documentos","Histórico"],"Porquê escolher a DOCIA?",["Grátis","Disponível em 4 línguas","Fácil de usar","No telemóvel e computador"],"Descobrir a DOCIA","Os nossos guias","Acesso rápido","Contar palavras","Maiúsculas / minúsculas","Escreve aqui o teu texto","palavras","caracteres",
+[["📄","Um CV eficaz","Uma página, dados atualizados, experiências com datas e resultados concretos. Revê."],["🤝","A entrevista","Informa-te sobre a empresa, prepara dois exemplos e chega dez minutos antes."],["✉️","Carta de motivação","Indica o cargo, o que trazes e porquê essa empresa. Sê breve."]],
+[["É grátis?","Sim."],["Onde estão os documentos?","Neste navegador, neste aparelho."],["Posso editar o texto?","Sim, com o botão Editar."]]]};
+var nav=document.querySelector("nav");
+nav.querySelector("span").outerHTML='<span class="logo"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M6 4h14a16 16 0 010 32H6l8-9h6a7 7 0 000-14H6z" fill="#22d3ee"/><path d="M6 13l10 7-10 11z" fill="#3b82f6"/></svg><span><b>DOCIA</b><small id="devise"></small></span></span>';
+nav.insertBefore($("langue"),nav.children[1]);
+["🇫🇷 ","🇬🇧 ","🇪🇸 ","🇵🇹 "].forEach(function(f,i){var o=$("langue").options[i];o.text=f+o.text});
+[5,6,7].forEach(function(i){$("menu").insertAdjacentHTML("beforeend",'<button data-v="'+i+'"></button>')});
+[0,1,2,6,7,3,4,5].forEach(function(o,i){$("menu").children[i].style.order=o});
+var gauche=document.createElement("div");while(tete.firstChild)gauche.appendChild(tete.firstChild);tete.appendChild(gauche);
+gauche.insertAdjacentHTML("afterbegin",'<span id="bienvenue"></span>');
+gauche.insertAdjacentHTML("beforeend",'<div id="cherche"><input id="mot"><button id="go"></button></div><div id="res"></div>');
+tete.insertAdjacentHTML("beforeend",'<div class="scene" aria-hidden="true"><div class="ecran">DOCIA</div><div class="socle"></div><i style="left:0;top:10px">📄</i><i style="right:2%;top:0">✉️</i><i style="left:4%;top:140px">✏️</i><i style="right:0;top:130px">🪴</i></div>');
+$("acc").insertAdjacentHTML("beforebegin",'<div id="home"></div><section id="s-o" class="carte"><h2></h2><textarea id="txt"></textarea><p id="nb"></p><button id="maju">AA</button><button id="minu">aa</button></section><section id="s-g" class="carte"></section><section id="s-f" class="carte"></section>');
+function compter(){var n=N[$("langue").value],v=$("txt").value.trim();$("nb").textContent=(v?v.split(/\s+/).length:0)+" "+n[15]+" · "+$("txt").value.length+" "+n[16]}
+$("txt").oninput=compter;$("maju").onclick=function(){$("txt").value=$("txt").value.toUpperCase()};$("minu").onclick=function(){$("txt").value=$("txt").value.toLowerCase()};
+var aller0=aller;aller=function(v){v=v===undefined?1:v;aller0(v);$("home").hidden=v!=0;["s-o","s-g","s-f"].forEach(function(s,i){$(s).hidden=v!=i+5})};
+function chercher(){var m=$("mot").value.trim().toLowerCase(),n=N[$("langue").value];$("res").innerHTML="";if(!m)return;
+ var e=L[$("langue").value].types.map(function(x,i){return[x,1,i]}).concat([[n[6][2],2],[n[12],5],[n[13],5]],n[17].map(function(g){return[g[1],6]}),n[18].map(function(q){return[q[0],7]}));
+ e.filter(function(x){return x[0].toLowerCase().includes(m)}).slice(0,5).forEach(function(x){var b=document.createElement("button");b.textContent=x[0];b.onclick=function(){if(x[2]!==undefined)$("type").selectedIndex=x[2];aller(x[1])};$("res").appendChild(b)});
+ if(!$("res").children.length)$("res").textContent="—"}
+$("go").onclick=chercher;$("mot").oninput=chercher;
+var maj1=maj;maj=function(){maj1();var n=N[$("langue").value],c=n[6];
+ $("devise").textContent=n[4];$("bienvenue").textContent="🚀 "+n[0];tete.querySelector("h1").innerHTML=n[1];$("sous").textContent=n[2];$("mot").placeholder=n[3]+"…";$("go").textContent=n[3];$("res").innerHTML="";
+ [5,6,7].forEach(function(v,i){$("menu").children[v].textContent=n[5][i]});
+ var cartes=[["✉️","#2563eb",1],["👤","#7c3aed",2],["🔧","#0891b2",5],["📖","#16a34a",6],["📁","#ea580c",3]].map(function(k,i){return '<button data-go="'+k[2]+'"><i style="background:'+k[1]+'">'+k[0]+'</i><b>'+c[2*i]+'<small>'+c[2*i+1]+'</small></b>›</button>'}).join("");
+ $("home").innerHTML='<div class="haut"><div class="cinq">'+cartes+'</div></div><div class="trois"><div class="bloc"><h3>⭐ '+n[7]+'</h3><ul>'+n[8].map(function(a){return"<li>✅ "+a+"</li>"}).join("")+'</ul><button data-go="1">'+n[9]+'</button></div><div class="bloc"><h3>📚 '+n[10]+'</h3><div class="minis">'+n[17].map(function(g){return'<button data-go="6"><span>'+g[0]+'</span>'+g[1]+'</button>'}).join("")+'</div></div><div class="bloc nuit"><h3>⚡ '+n[11]+'</h3>'+[[c[0],1],[c[2],2],[n[12],5],[n[13],5],["FAQ",7]].map(function(a){return'<button data-go="'+a[1]+'">'+a[0]+'</button>'}).join("")+'</div></div>';
+ $("home").querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){aller(+b.dataset.go)}});
+ $("s-o").querySelector("h2").textContent=n[5][0];$("txt").placeholder=n[14];compter();
+ $("s-g").innerHTML="<h2>"+n[10]+"</h2>"+n[17].map(function(g){return"<h3>"+g[0]+" "+g[1]+"</h3><p>"+g[2]+"</p>"}).join("");
+ $("s-f").innerHTML="<h2>FAQ</h2>"+n[18].map(function(q){return"<details><summary>"+q[0]+"</summary><p>"+q[1]+"</p></details>"}).join("")};
+maj();aller(0);
+</script>
+<script>
+var D=function(a,b){return function(d){return a+" "+d+"\n\n"+b}};
+L.de={sous:"",types:["Urlaubsantrag","Terminanfrage","Bewerbung","Entschuldigungsschreiben"],nom:"Dein Name",dest:"Für wen? (optional)",det:"Details: Datum, Stelle, Grund...",creer:"Brief erstellen",copier:"Brief kopieren",copie:"Brief kopiert!",bonjour:"Guten Tag",fin:"Mit freundlichen Grüßen",corps:{
+conge:D("hiermit möchte ich Urlaub beantragen.","Ich werde meine Arbeit so organisieren, dass durch meine Abwesenheit keine Probleme entstehen.\n\nVielen Dank für die Prüfung meines Antrags."),
+rdv:D("ich möchte gern einen Termin mit Ihnen vereinbaren.","Ich richte mich gern nach Ihrem Zeitplan.\n\nVielen Dank im Voraus für Ihre Antwort."),
+candidature:D("hiermit möchte ich mich bewerben.","Ich bin motiviert, zuverlässig und lerne gern. Über ein persönliches Gespräch würde ich mich sehr freuen."),
+excuse:D("ich möchte mich aufrichtig bei Ihnen entschuldigen.","Ich übernehme die Verantwortung und werde alles tun, damit es nicht wieder vorkommt.\n\nVielen Dank für Ihr Verständnis.")}};
+A.de=["","",""];
+T.de={menu:["Start","Briefe","Lebenslauf","Verlauf","Einstellungen"],cv:"Lebenslauf erstellen",types:"Briefarten",how:"Wie funktioniert es?",steps:["Sprache und Art wählen","Angaben ausfüllen","Prüfen, bearbeiten, kopieren oder herunterladen"],sexe:["Frau","Mann"],champs:["Vollständiger Name","E-Mail","Telefon / Kontakt","Profil: deine Stärken (motiviert, mutig, zuverlässig...)","Berufserfahrung","Ausbildung","Kenntnisse","Sprachen"],titres:["","","","Kurzprofil","Berufserfahrung","Ausbildung","Kenntnisse","Sprachen"],voir:"Lebenslauf ansehen",edit:"Bearbeiten",fin:"Fertig",copie:"Kopieren",ok:"Kopiert!",pdf:"PDF",search:"Suchen",vide:"Keine Dokumente",open:"Öffnen",ren:"Umbenennen",del:"Löschen",sur:"Wirklich löschen?",theme:"Heller / dunkler Modus",clear:"Verlauf löschen",note:"Der Verlauf bleibt auf diesem Gerät."};
+var P=function(m,f){return{m:"Er "+m,f:"Sie "+(f||m)}};
+Q.de={intro:{m:function(n){return n+" ist ein Bewerber, der seine Fähigkeiten in Ihr Unternehmen einbringen möchte."},f:function(n){return n+" ist eine Bewerberin, die ihre Fähigkeiten in Ihr Unternehmen einbringen möchte."}},
+outro:P("freut sich auf ein persönliches Gespräch mit Ihnen."),defaut:P("setzt sich bei jeder Aufgabe voll ein."),q:[
+[/motiv/i,P("ist sehr motiviert und geht jede Aufgabe mit Energie an.")],
+[/mutig|courag/i,P("ist mutig und stellt sich Herausforderungen ohne Zögern.")],
+[/zuverl|ernst|seriös/i,P("ist zuverlässig und hält Zusagen ein.")],
+[/neugier|lern/i,P("ist neugierig und lernt schnell.")],
+[/selbst[sä]/i,P("arbeitet selbstständig und ergreift die Initiative.")],
+[/sorgf|organis/i,P("arbeitet sorgfältig und gut organisiert.")],
+[/pünkt/i,P("ist pünktlich und hält Fristen ein.")],
+[/team/i,P("arbeitet gern und gut im Team.")],
+[/flexib|anpass/i,P("ist flexibel und passt sich schnell an.")],
+[/kreativ/i,P("ist kreativ und bringt neue Ideen ein.")]]};
+N.de=["Willkommen bei DOCIA","Dein Partner zum Schreiben, Gestalten und <b>Erfolg haben!</b>","Briefvorlagen, ein Lebenslauf-Generator und kostenlose Werkzeuge.","Suchen","Erstellen • Schreiben • Erfolg",["Werkzeuge","Ratgeber","FAQ"],["Briefvorlagen","4 Vorlagen","Lebenslauf","Professionell","Werkzeuge","2 Werkzeuge","Ratgeber","3 Ratgeber","Meine Dokumente","Verlauf"],"Warum DOCIA?",["Kostenlos","In 5 Sprachen","Einfach zu bedienen","Auf Handy und Computer"],"DOCIA entdecken","Unsere Ratgeber","Schnellzugriff","Wörter zählen","Groß- / Kleinschreibung","Text hier eingeben","Wörter","Zeichen",
+[["📄","Guter Lebenslauf","Eine Seite, aktuelle Angaben, Stationen mit Datum und konkreten Ergebnissen. Vor dem Senden prüfen."],["🤝","Vorstellungsgespräch","Informiere dich über die Firma, bereite zwei Beispiele vor und komm zehn Minuten früher."],["✉️","Motivationsschreiben","Nenne die Stelle, was du mitbringst und warum diese Firma. Fasse dich kurz."]],
+[["Ist es kostenlos?","Ja."],["Wo sind meine Dokumente?","In diesem Browser, auf diesem Gerät."],["Kann ich den Text ändern?","Ja, mit „Bearbeiten“."]]];
+["fr","en","es","pt"].forEach(function(c){N[c][8][1]=N[c][8][1].replace("4","5")});
+$("langue").add(new Option("🇩🇪 Deutsch","de"));
+maj();
+</script>
 </body>
 </html>
-<style>header h1,button{hyphens:auto;overflow-wrap:anywhere} header h1:lang(de){font-size:30px}</style>
-<script>
-L.de={sous:"Ein gut geschriebener Brief in wenigen Sekunden",types:["Urlaubsantrag","Terminanfrage","Bewerbung","Entschuldigungsschreiben"],nom:"Dein Name",dest:"Name des Empfängers (optional)",det:"Details: Datum, Stelle, Grund...",creer:"Brief erstellen",copier:"Brief kopieren",copie:"Brief kopiert!",bonjour:"Guten Tag",fin:"Mit freundlichen Grüßen",
-corps:{conge:function(d){return "hiermit beantrage ich Urlaub. "+d+"\n\nVielen Dank für die Prüfung meines Antrags."},rdv:function(d){return "ich bitte um einen Termin bei Ihnen. "+d+"\n\nIch richte mich gern nach Ihrem Zeitplan."},candidature:function(d){return "hiermit bewerbe ich mich bei Ihnen. "+d+"\n\nIch bin motiviert und lerne gern Neues."},excuse:function(d){return "ich möchte mich aufrichtig entschuldigen. "+d+"\n\nIch werde alles tun, damit es nicht wieder vorkommt."}}};
-T.de={menu:["Start","Briefe","Lebenslauf","Verlauf","Einstellungen"],cv:"Lebenslauf erstellen",types:"Briefarten",how:"So funktioniert es",steps:["Sprache und Briefart wählen","Angaben ausfüllen","Prüfen, bearbeiten, kopieren oder speichern"],sexe:["Frau","Mann"],champs:["Vollständiger Name","E-Mail","Telefon / Kontakt","Profil: deine Stärken (motiviert, zuverlässig...)","Berufserfahrung","Ausbildung","Fähigkeiten","Sprachen"],titres:["","","","Kurzprofil","Berufserfahrung","Ausbildung","Fähigkeiten","Sprachen"],voir:"Lebenslauf ansehen",edit:"Bearbeiten",fin:"Fertig",copie:"Kopieren",ok:"Kopiert!",pdf:"PDF",search:"Suchen",vide:"Keine Dokumente",open:"Öffnen",ren:"Umbenennen",del:"Löschen",sur:"Wirklich löschen?",theme:"Heller / dunkler Modus",clear:"Verlauf löschen",note:"Der Verlauf bleibt auf diesem Gerät."};
-Q.de={intro:{m:function(n){return n+" möchte seine Fähigkeiten in Ihrem Unternehmen einbringen."},f:function(n){return n+" möchte ihre Fähigkeiten in Ihrem Unternehmen einbringen."}},outro:"Über eine Einladung zum Gespräch würde ich mich freuen.",defaut:"Jede Aufgabe wird mit vollem Einsatz erledigt.",
-q:[[/motiv/i,"Hohe Motivation bei jedem Projekt."],[/zuverl|ernst/i,"Zuverlässige Arbeitsweise."],[/neugier|lern/i,"Schnelle Auffassungsgabe und Freude am Lernen."],[/selbst/i,"Selbstständiges Arbeiten."],[/organis|sorgf/i,"Sorgfältige und gut organisierte Arbeit."],[/pünkt/i,"Pünktlichkeit."],[/team/i,"Gute Teamfähigkeit."]]};
-A.de=["Deine professionellen Dokumente in Sekunden","Brief erstellen"];
-var liste5={fr:["5 langues gratuites","✓ 4 types de lettres\n✓ 5 langues\n✓ Partage WhatsApp"],en:["Free, in 5 languages","✓ 4 letter types\n✓ 5 languages\n✓ WhatsApp sharing"],es:["Gratis, en 5 idiomas","✓ 4 tipos de cartas\n✓ 5 idiomas\n✓ Compartir por WhatsApp"],pt:["Grátis, em 5 línguas","✓ 4 tipos de cartas\n✓ 5 línguas\n✓ Partilhar no WhatsApp"],de:["Kostenlos, in 5 Sprachen","✓ 4 Briefarten\n✓ 5 Sprachen\n✓ Über WhatsApp teilen"]};
-$("langue").add(new Option("Deutsch","de"));
-["lettre","cvdoc"].forEach(function(id){var b=document.createElement("button");b.textContent="WhatsApp";b.className="second";
- b.onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent($(id).innerText))};$("a-"+id).appendChild(b)});
-var badge=document.head.appendChild(document.createElement("style"));
-var maj5=maj;maj=function(){var c=$("langue").value;A[c][2]=liste5[c][1];maj5();
- badge.textContent='header::before{content:"'+liste5[c][0]+'"}';document.documentElement.lang=c;
- try{localStorage.setItem("langue",c)}catch(e){}};
-try{var s=localStorage.getItem("langue");if(L[s])$("langue").value=s}catch(e){}
-maj();aller(0);
-</script>
-<script>
-(function(){
-var cles=["stage","demission","reclamation","remboursement","resiliation","info"];
-var N={
-fr:[["Demande de stage","Je souhaite effectuer un stage au sein de votre entreprise.","Je suis disponible pour un entretien et prêt à apprendre."],["Démission","Je vous informe de ma décision de démissionner de mon poste.","Je respecterai le préavis prévu. Merci pour cette expérience."],["Réclamation","Je souhaite vous signaler un problème.","Je vous remercie de me proposer une solution rapidement."],["Demande de remboursement","Je vous demande le remboursement de la somme concernée.","Je reste disponible pour vous transmettre les justificatifs."],["Résiliation","Je souhaite résilier mon contrat.","Merci de me confirmer par écrit la date de fin."],["Demande d'information","Je souhaiterais obtenir des informations.","Je vous remercie d'avance pour votre réponse."]],
-en:[["Internship request","I would like to do an internship at your company.","I am available for an interview and ready to learn."],["Resignation","I am writing to resign from my position.","I will respect the notice period. Thank you for this experience."],["Complaint","I would like to report a problem.","Thank you for offering a solution soon."],["Refund request","I am requesting a refund of the amount concerned.","I can send you the supporting documents."],["Cancellation","I would like to cancel my contract.","Please confirm the end date in writing."],["Information request","I would like to request some information.","Thank you in advance for your reply."]],
-es:[["Solicitud de prácticas","Me gustaría hacer prácticas en su empresa.","Estoy disponible para una entrevista y con ganas de aprender."],["Dimisión","Le comunico mi decisión de dejar mi puesto.","Respetaré el plazo de preaviso. Gracias por esta experiencia."],["Reclamación","Quiero informarle de un problema.","Le agradezco que me proponga una solución pronto."],["Solicitud de reembolso","Solicito el reembolso del importe correspondiente.","Puedo enviarle los justificantes."],["Cancelación de contrato","Deseo cancelar mi contrato.","Le ruego que me confirme por escrito la fecha de fin."],["Solicitud de información","Quisiera solicitar información.","Gracias de antemano por su respuesta."]],
-pt:[["Pedido de estágio","Gostaria de fazer um estágio na vossa empresa.","Estou disponível para uma entrevista e com vontade de aprender."],["Demissão","Venho comunicar a minha decisão de deixar o meu cargo.","Cumprirei o aviso prévio. Obrigado por esta experiência."],["Reclamação","Venho apresentar uma reclamação sobre um problema.","Agradeço que me proponham uma solução em breve."],["Pedido de reembolso","Solicito o reembolso do valor em causa.","Posso enviar os comprovativos."],["Rescisão de contrato","Pretendo rescindir o meu contrato.","Peço que confirmem por escrito a data de fim."],["Pedido de informações","Gostaria de obter algumas informações.","Agradeço desde já a vossa resposta."]],
-de:[["Praktikumsanfrage","ich würde gern ein Praktikum in Ihrem Unternehmen machen.","Für ein Gespräch stehe ich zur Verfügung."],["Kündigung der Stelle","hiermit kündige ich meine Stelle.","Ich halte die Kündigungsfrist ein. Vielen Dank für die Zeit."],["Beschwerde","ich möchte ein Problem melden.","Bitte schlagen Sie mir bald eine Lösung vor."],["Rückerstattung","ich bitte um Rückerstattung des betreffenden Betrags.","Die Belege kann ich Ihnen zusenden."],["Vertragskündigung","hiermit kündige ich meinen Vertrag.","Bitte bestätigen Sie mir das Vertragsende schriftlich."],["Informationsanfrage","ich bitte um einige Informationen.","Vielen Dank im Voraus für Ihre Antwort."]]};
-Object.keys(N).forEach(function(c){if(!L[c])return;N[c].forEach(function(m,i){L[c].types.push(m[0]);L[c].corps[cles[i]]=function(d){return m[1]+" "+d+"\n\n"+m[2]}})});
-cles.forEach(function(k){$("type").add(new Option("",k))});
-var avant=maj;maj=function(){avant();var z=$("infos");z.innerText=z.innerText.replace(/✓ 4 (types|letter|tipos|Brief)/,"✓ 10 $1")};
-maj();aller(0);
-})();
-</script>
-<script>
-(function(){
-var O={fr:["Outils gratuits","Écris ou colle ton texte","mots","caractères","MAJUSCULES","minuscules","Nettoyer","Copier","ChatGPT et Claude : bientôt disponibles"],
-en:["Free tools","Type or paste your text","words","characters","UPPERCASE","lowercase","Clean up","Copy","ChatGPT and Claude: coming soon"],
-es:["Herramientas gratis","Escribe o pega tu texto","palabras","caracteres","MAYÚSCULAS","minúsculas","Limpiar","Copiar","ChatGPT y Claude: próximamente"],
-pt:["Ferramentas grátis","Escreve ou cola o teu texto","palavras","caracteres","MAIÚSCULAS","minúsculas","Limpar","Copiar","ChatGPT e Claude: em breve"],
-de:["Kostenlose Werkzeuge","Text eingeben oder einfügen","Wörter","Zeichen","GROSS","klein","Bereinigen","Kopieren","ChatGPT und Claude: bald verfügbar"]};
-$("acc").insertAdjacentHTML("beforeend",'<h2 id="o-t"></h2><textarea id="o-x"></textarea><p id="o-n"></p><div class="actions"><button></button><button></button><button></button><button></button></div><p id="o-ia"></p>');
-var x=$("o-x"),b=$("o-x").parentNode.querySelectorAll("#o-n+.actions button");
-function compter(){var m=x.value.trim();$("o-n").textContent=(m?m.split(/\s+/).length:0)+" "+O[$("langue").value][2]+" · "+x.value.length+" "+O[$("langue").value][3]}
-x.oninput=compter;
-b[0].onclick=function(){x.value=x.value.toUpperCase();compter()};
-b[1].onclick=function(){x.value=x.value.toLowerCase();compter()};
-b[2].onclick=function(){x.value=x.value.replace(/[ \t]+/g," ").replace(/ *\n */g,"\n").replace(/\n{3,}/g,"\n\n").trim();compter()};
-b[3].onclick=function(){navigator.clipboard.writeText(x.value)};
-var avant=maj;maj=function(){avant();var t=O[$("langue").value];$("o-t").textContent=t[0];x.placeholder=t[1];
- for(var i=0;i<4;i++)b[i].textContent=t[4+i];$("o-ia").textContent=t[8];compter()};
-maj();aller(0);
-})();
-</script>
-<style>details{text-align:left;border:1px solid #2dd4bf;border-radius:10px;padding:12px;margin:8px 0} summary{font-weight:bold}</style>
-<script>
-(function(){
-var F={
-fr:["Rechercher une lettre","☆ Ajouter aux favoris","⭐ Retirer des favoris","Questions fréquentes","Est-ce gratuit ?","Oui, le site est gratuit et sans compte.","Où sont mes documents ?","Dans l'historique, sur cet appareil seulement.","Une IA écrit-elle les lettres ?","Non, ce sont des modèles. Relis toujours avant d'envoyer."],
-en:["Search for a letter","☆ Add to favourites","⭐ Remove from favourites","Common questions","Is it free?","Yes, the site is free and needs no account.","Where are my documents?","In the history, on this device only.","Does an AI write the letters?","No, they are templates. Always read before sending."],
-es:["Buscar una carta","☆ Añadir a favoritos","⭐ Quitar de favoritos","Preguntas frecuentes","¿Es gratis?","Sí, el sitio es gratis y sin cuenta.","¿Dónde están mis documentos?","En el historial, solo en este dispositivo.","¿Las cartas las escribe una IA?","No, son plantillas. Lee siempre antes de enviar."],
-pt:["Pesquisar uma carta","☆ Adicionar aos favoritos","⭐ Remover dos favoritos","Perguntas frequentes","É grátis?","Sim, o site é grátis e sem conta.","Onde estão os meus documentos?","No histórico, apenas neste aparelho.","É uma IA que escreve as cartas?","Não, são modelos. Lê sempre antes de enviar."],
-de:["Brief suchen","☆ Zu Favoriten","⭐ Aus Favoriten entfernen","Häufige Fragen","Ist es kostenlos?","Ja, die Seite ist kostenlos und ohne Konto.","Wo sind meine Dokumente?","Im Verlauf, nur auf diesem Gerät.","Schreibt eine KI die Briefe?","Nein, es sind Vorlagen. Lies sie vor dem Senden."]};
-var fav=[];try{fav=JSON.parse(localStorage.getItem("favoris"))||[]}catch(e){}
-$("h-types").insertAdjacentHTML("afterend",'<input id="r-q">');
-$("type").insertAdjacentHTML("afterend",'<button id="r-f" class="second" style="margin:0 0 12px"></button>');
-$("acc").insertAdjacentHTML("beforeend",'<div id="faq"></div>');
-function t(){return F[$("langue").value]}
-function trier(){var q=$("r-q").value.toLowerCase();
- [].forEach.call($("grille").children,function(b,i){var k=$("type").options[i].value,est=fav.indexOf(k)>=0;
-  b.textContent=(est?"⭐ ":"")+L[$("langue").value].types[i];b.style.order=est?-1:0;b.hidden=b.textContent.toLowerCase().indexOf(q)<0});
- $("r-f").textContent=fav.indexOf($("type").value)>=0?t()[2]:t()[1]}
-$("r-q").oninput=trier;$("type").addEventListener("change",trier);
-$("grille").addEventListener("click",function(){setTimeout(trier,0)});
-$("r-f").onclick=function(){var k=$("type").value,i=fav.indexOf(k);if(i<0)fav.push(k);else fav.splice(i,1);
- try{localStorage.setItem("favoris",JSON.stringify(fav))}catch(e){}trier()};
-var avant=maj;maj=function(){avant();var x=t();$("r-q").placeholder=x[0];
- $("faq").innerHTML="<h2>"+x[3]+"</h2>"+[4,6,8].map(function(i){return "<details><summary>"+x[i]+"</summary><p>"+x[i+1]+"</p></details>"}).join("");trier()};
-maj();aller(0);
-})();
-</script>
-<script>
-(function(){
-var P={
-fr:["À propos","DOCIA est un site gratuit pour préparer des lettres et des CV à partir de modèles.","Confidentialité","Ce que tu écris reste dans ton navigateur : historique, favoris et langue sont gardés sur cet appareil. Le bouton WhatsApp envoie ton texte à WhatsApp. Le site est hébergé par GitHub, qui peut enregistrer des données techniques comme l'adresse IP.","Conditions","Les modèles sont des exemples. Relis et adapte chaque document avant de l'envoyer. Aucun résultat n'est garanti.","Signaler un problème (compte GitHub nécessaire, message public : n'écris rien de personnel)"],
-en:["About","DOCIA is a free site to prepare letters and CVs from templates.","Privacy","What you write stays in your browser: history, favourites and language are kept on this device. The WhatsApp button sends your text to WhatsApp. The site is hosted by GitHub, which may log technical data such as your IP address.","Terms","Templates are examples. Check and adapt every document before sending it. No result is guaranteed.","Report a problem (GitHub account needed, public message: write nothing personal)"],
-es:["Acerca de","DOCIA es un sitio gratuito para preparar cartas y CV a partir de plantillas.","Privacidad","Lo que escribes se queda en tu navegador: historial, favoritos e idioma se guardan en este dispositivo. El botón de WhatsApp envía tu texto a WhatsApp. El sitio está alojado en GitHub, que puede registrar datos técnicos como la dirección IP.","Condiciones","Las plantillas son ejemplos. Revisa y adapta cada documento antes de enviarlo. No se garantiza ningún resultado.","Informar de un problema (hace falta cuenta de GitHub, mensaje público: no escribas datos personales)"],
-pt:["Sobre","DOCIA é um site gratuito para preparar cartas e CV a partir de modelos.","Privacidade","O que escreves fica no teu navegador: histórico, favoritos e língua são guardados neste aparelho. O botão WhatsApp envia o teu texto para o WhatsApp. O site está alojado no GitHub, que pode registar dados técnicos como o endereço IP.","Condições","Os modelos são exemplos. Revê e adapta cada documento antes de o enviar. Nenhum resultado é garantido.","Comunicar um problema (precisa de conta GitHub, mensagem pública: não escrevas dados pessoais)"],
-de:["Über uns","DOCIA ist eine kostenlose Seite, um Briefe und Lebensläufe aus Vorlagen zu erstellen.","Datenschutz","Deine Texte bleiben in deinem Browser: Verlauf, Favoriten und Sprache werden auf diesem Gerät gespeichert. Der WhatsApp-Knopf sendet deinen Text an WhatsApp. Die Seite liegt bei GitHub, das technische Daten wie die IP-Adresse speichern kann.","Bedingungen","Die Vorlagen sind Beispiele. Prüfe und passe jedes Dokument vor dem Senden an. Kein Ergebnis wird garantiert.","Problem melden (GitHub-Konto nötig, öffentliche Nachricht: nichts Persönliches schreiben)"]};
-$("acc").insertAdjacentHTML("beforeend",'<div id="pages"></div>');
-var avant=maj;maj=function(){avant();var x=P[$("langue").value];
- $("pages").innerHTML=[0,2,4].map(function(i){return "<details><summary>"+x[i]+"</summary><p>"+x[i+1]+"</p></details>"}).join("")+'<p><a style="color:#2dd4bf" target="_blank" rel="noopener" href="https://github.com/baldethi05-cpu/lettre-facile/issues/new">'+x[6]+"</a></p>"};
-maj();aller(0);
-})();
-</script>
