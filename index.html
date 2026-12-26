@@ -4,34 +4,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lettre Facile</title><meta name="google-site-verification" content="W4vs9a-IiOjWfllaXzM65YSQlj9WzVSvVdo7xTC0Cl4" />
-  <meta name="description" content="Lettre Facile : crée gratuitement une lettre de congé, de rendez-vous, de candidature ou d'excuse, en français, anglais et espagnol.">
+  <meta name="description" content="Lettre Facile : crée gratuitement une lettre de congé, de rendez-vous, de candidature ou d'excuse, en français, anglais, espagnol et portugais.">
   <style>
     * { box-sizing: border-box; }
     body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; min-height: 100vh; background: linear-gradient(160deg, #0f172a, #312e81 60%, #581c87); color: #e5e7eb; padding: 20px; }
     header { text-align: center; padding: 20px 10px 10px 10px; }
-    header h1 { margin: 0 0 6px 0; font-size: 34px; color: white; letter-spacing: 1px; }
+    header::before { content: "Gratuit, en 4 langues"; display: inline-block; padding: 7px 16px; margin: 20px 0 18px; font-size: 13px; border-radius: 30px; border: 1px solid #2dd4bf; }
+    header h1 { margin: 0 0 8px 0; font-size: 36px; line-height: 1.15; background: linear-gradient(90deg, #fff, #a78bfa, #5eead4); -webkit-background-clip: text; background-clip: text; color: transparent; }
     header p { margin: 0; color: #c4b5fd; }
-    .carte { max-width: 520px; margin: 20px auto; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); padding: 22px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
-    select, input, textarea { width: 100%; margin: 6px 0 12px 0; padding: 13px; font-size: 16px; color: white; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; outline: none; }
+    nav { display: flex; justify-content: space-between; align-items: center; max-width: 520px; margin: auto; font-weight: bold; }
+    .carte { max-width: 520px; margin: 20px auto; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); padding: 22px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+    select, input, textarea { width: 100%; margin: 6px 0 12px 0; padding: 13px; font-size: 16px; color: white; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; outline: none; }
     select option { color: black; }
     ::placeholder { color: #cbd5e1; }
     textarea { min-height: 100px; }
     button { width: 100%; padding: 14px; font-size: 16px; font-weight: bold; color: white; background: linear-gradient(90deg, #6366f1, #a855f7); border: none; border-radius: 12px; margin-top: 6px; }
     button.second { background: linear-gradient(90deg, #10b981, #06b6d4); }
-    #lettre { white-space: pre-wrap; margin-top: 18px; padding: 16px; background: rgba(255,255,255,0.95); color: #111827; border-radius: 14px; line-height: 1.6; }
+    nav button { width: auto; margin: 0; padding: 8px 14px; }
+    #creer { width: auto; margin: 18px 0; padding: 13px 28px; }
+    .infos, footer { max-width: 520px; margin: 20px auto; text-align: center; line-height: 2; }
+    .infos { border: 1px solid #2dd4bf; border-radius: 14px; padding: 14px; }
+    #lettre { white-space: pre-wrap; margin-top: 18px; padding: 18px; background: white; color: #111827; border-radius: 6px; border-top: 30px solid #2e1a63; border-bottom: 14px solid #ddd6fe; line-height: 1.6; }
     #lettre:empty { display: none; }
+    body.clair { background: #f5f3ff; color: #1f2937; }
+    body.clair header h1 { background: linear-gradient(90deg, #1e1b4b, #7c3aed); -webkit-background-clip: text; background-clip: text; }
+    body.clair header p { color: #4c1d95; }
+    body.clair .carte { background: white; }
+    body.clair select, body.clair input, body.clair textarea { color: #111827; background: #f9fafb; border-color: #c4b5fd; }
+    body.clair ::placeholder { color: #6b7280; }
   </style>
 </head>
 <body>
+  <nav><span>✉️ Lettre Facile</span><button onclick="theme()">☀️ / 🌙</button></nav>
   <header>
-    <h1>Lettre Facile</h1>
+    <h1></h1>
     <p id="sous"></p>
+    <button id="creer" onclick="aller()"></button>
   </header>
   <div class="carte">
     <select id="langue" onchange="maj()">
       <option value="fr">Français</option>
       <option value="en">English</option>
       <option value="es">Español</option>
+      <option value="pt">Português</option>
     </select>
     <select id="type">
       <option value="conge"></option>
@@ -46,6 +61,8 @@
     <div id="lettre"></div>
     <button id="btnCopier" class="second" onclick="copier()"></button>
   </div>
+  <div class="infos" id="infos"></div>
+  <footer>© 2026 Lettre Facile</footer>
   <script>
     var L = {
       fr: {
@@ -86,11 +103,45 @@
           candidature: function(d) { return "Le escribo para presentar mi candidatura. " + d + "\n\nSoy serio, motivado y tengo muchas ganas de aprender. Me encantaría reunirme con usted para presentarle mi proyecto y responder a sus preguntas.\n\nLe agradezco la atención a mi solicitud."; },
           excuse: function(d) { return "Quiero presentarle mis más sinceras disculpas. " + d + "\n\nEntiendo que esto pudo molestarle y asumo mi responsabilidad. Haré todo lo posible para que no vuelva a ocurrir.\n\nGracias por su comprensión."; }
         }
+      },
+      pt: {
+        sous: "Uma carta bem escrita em poucos segundos",
+        types: ["Pedido de férias", "Pedido de reunião", "Candidatura", "Carta de desculpas"],
+        nom: "O teu nome", dest: "Para quem? (opcional)", det: "Detalhes: data, cargo, motivo...",
+        creer: "Criar a minha carta", copier: "Copiar a carta", copie: "Carta copiada!",
+        bonjour: "Olá", fin: "Com os melhores cumprimentos,",
+        corps: {
+          conge: function(d) { return "Venho por este meio pedir alguns dias de férias. " + d + "\n\nAgradeço a atenção dada ao meu pedido."; },
+          rdv: function(d) { return "Gostaria de marcar uma reunião consigo. " + d + "\n\nPosso adaptar-me ao seu horário."; },
+          candidature: function(d) { return "Venho apresentar a minha candidatura. " + d + "\n\nSou sério, motivado e quero muito aprender."; },
+          excuse: function(d) { return "Quero apresentar as minhas sinceras desculpas. " + d + "\n\nFarei tudo para que não volte a acontecer."; }
+        }
       }
     };
 
+    var A = {
+      fr: ["Vos documents professionnels en quelques secondes", "Créer une lettre", "✓ 4 types de lettres\n✓ 4 langues\n✓ Copie en un clic"],
+      en: ["Your professional documents in seconds", "Create a letter", "✓ 4 letter types\n✓ 4 languages\n✓ One-click copy"],
+      es: ["Tus documentos profesionales en segundos", "Crear una carta", "✓ 4 tipos de cartas\n✓ 4 idiomas\n✓ Copia en un clic"],
+      pt: ["Os teus documentos profissionais em segundos", "Criar uma carta", "✓ 4 tipos de cartas\n✓ 4 línguas\n✓ Copiar com um clique"]
+    };
+
+    function aller() {
+      document.querySelector(".carte").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function theme() {
+      var clair = document.body.classList.toggle("clair");
+      try { localStorage.setItem("clair", clair ? "1" : "0"); } catch (e) {}
+    }
+    try { if (localStorage.getItem("clair") == "1") document.body.classList.add("clair"); } catch (e) {}
+
     function maj() {
-      var l = L[document.getElementById("langue").value];
+      var code = document.getElementById("langue").value;
+      var l = L[code];
+      document.querySelector("header h1").innerText = A[code][0];
+      document.getElementById("creer").innerText = A[code][1];
+      document.getElementById("infos").innerText = A[code][2];
       document.getElementById("sous").innerText = l.sous;
       var opts = document.getElementById("type").options;
       for (var i = 0; i < opts.length; i++) { opts[i].text = l.types[i]; }
