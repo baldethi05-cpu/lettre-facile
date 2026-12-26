@@ -5,47 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lettre Facile</title>
   <style>
-    body { font-family: Arial; background: #f2f4f8; margin: 0; padding: 20px; }
-    .carte { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-    h1 { color: #1e3a8a; text-align: center; }
-    select, input, textarea { width: 100%; box-sizing: border-box; margin: 8px 0; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; }
-    button { width: 100%; padding: 12px; font-size: 16px; color: white; background: #1e3a8a; border: none; border-radius: 6px; margin-top: 8px; }
-    #lettre { white-space: pre-wrap; margin-top: 20px; padding: 12px; background: #eef2ff; border-radius: 6px; }
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; min-height: 100vh; background: linear-gradient(160deg, #0f172a, #312e81 60%, #581c87); color: #e5e7eb; padding: 20px; }
+    header { text-align: center; padding: 20px 10px 10px 10px; }
+    header h1 { margin: 0 0 6px 0; font-size: 34px; color: white; letter-spacing: 1px; }
+    header p { margin: 0; color: #c4b5fd; }
+    .carte { max-width: 520px; margin: 20px auto; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); padding: 22px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+    select, input, textarea { width: 100%; margin: 6px 0 12px 0; padding: 13px; font-size: 16px; color: white; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; outline: none; }
+    select option { color: black; }
+    ::placeholder { color: #cbd5e1; }
+    textarea { min-height: 100px; }
+    button { width: 100%; padding: 14px; font-size: 16px; font-weight: bold; color: white; background: linear-gradient(90deg, #6366f1, #a855f7); border: none; border-radius: 12px; margin-top: 6px; }
+    button.second { background: linear-gradient(90deg, #10b981, #06b6d4); }
+    #lettre { white-space: pre-wrap; margin-top: 18px; padding: 16px; background: rgba(255,255,255,0.95); color: #111827; border-radius: 14px; line-height: 1.6; }
+    #lettre:empty { display: none; }
   </style>
 </head>
 <body>
-  <div class="carte">
+  <header>
     <h1>Lettre Facile</h1>
-    <select id="type">
-      <option value="conge">Demande de congé</option>
-      <option value="candidature">Candidature</option>
-      <option value="excuse">Lettre d'excuse</option>
+    <p id="sous"></p>
+  </header>
+  <div class="carte">
+    <select id="langue" onchange="maj()">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="es">Español</option>
     </select>
-    <input id="nom" placeholder="Ton nom">
-    <textarea id="details" placeholder="Détails, par exemple la date ou le poste"></textarea>
-    <button onclick="faire()">Créer ma lettre</button>
+    <select id="type">
+      <option value="conge"></option>
+      <option value="rdv"></option>
+      <option value="candidature"></option>
+      <option value="excuse"></option>
+    </select>
+    <input id="nom">
+    <input id="dest">
+    <textarea id="details"></textarea>
+    <button id="btnCreer" onclick="faire()"></button>
     <div id="lettre"></div>
-    <button onclick="copier()">Copier la lettre</button>
+    <button id="btnCopier" class="second" onclick="copier()"></button>
   </div>
   <script>
-    function faire() {
-      var type = document.getElementById("type").value;
-      var nom = document.getElementById("nom").value;
-      var d = document.getElementById("details").value;
-      var corps = "";
-      if (type == "conge") {
-        corps = "Je vous écris pour demander un congé. " + d + "\n\nJe vous remercie de votre compréhension.";
-      } else if (type == "candidature") {
-        corps = "Je souhaite poser ma candidature. " + d + "\n\nJe suis motivé et prêt à apprendre.";
-      } else {
-        corps = "Je tiens à m'excuser sincèrement. " + d + "\n\nCela ne se reproduira pas.";
-      }
-      document.getElementById("lettre").innerText = "Bonjour,\n\n" + corps + "\n\nCordialement,\n" + nom;
-    }
-    function copier() {
-      navigator.clipboard.writeText(document.getElementById("lettre").innerText);
-      alert("Lettre copiée !");
-    }
-  </script>
-</body>
-</html>
+    var L = {
+      fr: {
+        sous: "Une lettre bien écrite en quelques secondes",
+        types: ["Demande de congé", "Demande de rendez-vous", "Candidature", "Lettre d'excuse"],
+        nom: "Ton nom", dest: "Pour qui ? (facultatif)", det: "Détails : date, poste, raison...",
+        creer: "Créer ma lettre", copier: "Copier la lettre", copie: "Lettre copiée !",
+        bonjour: "Bonjour", fin: "Cordialement,",
+        corps: {
+          conge: function(d) { return "Je me permets de vous écrire afin de solliciter un congé. " + d + "\n\nJe m'engage à organiser mon travail pour que mon absence ne cause aucun désagrément. Je reste disponible pour en discuter si nécessaire.\n\nJe vous remercie sincèrement de l'attention portée à ma demande."; },
